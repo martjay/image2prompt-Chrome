@@ -1,0 +1,70 @@
+{
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "__MSG_actionTitle__"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "default_locale": "en",
+  "description": "__MSG_extensionDescription__",
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvpxKHLhNNPt2Z/gIzHuPyoEgD/FWCkO6Uc3PXONWajpRI/AD9L92KGHtX3RXQdqHIiIETjhDZMtjkgBtwXabPC658cBK5GcYuLZx/KDXpoGocTfz+bEXEJSoz8BK4ALAZ8v37n1RU2ItdbAarqqc9uE4RLBSr5WJog46fycK/Qr5LGvazEnFcYhmv+tDZQLArI9GfoVAIdYkKz1rkuJAS8sU94n+GFxKiCkrt3eXTeGTCHMDOvQp4hc9xlftRRclyoYbQ1ksBsY6djtJnubDD3F7shezCOieROYT6JRZfHuqnW+hPv07weL44wT/+ONPMgFivewsBcTkhpXufadeLQIDAQAB",
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "options_ui": {
+    "open_in_tab": true,
+    "page": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "contextMenus",
+    "scripting",
+    "storage"
+  ],
+  "version": "0.4.10",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "resources": [
+        "brand/logo.svg",
+        "icons/icon16.png",
+        "icons/icon32.png",
+        "icons/icon48.png",
+        "icons/icon128.png",
+        "assets/brands/chatgpt.png",
+        "assets/brands/gemini.png"
+      ]
+    }
+  ]
+}

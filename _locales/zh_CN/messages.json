@@ -1,0 +1,659 @@
+{
+   "actionTitle": {
+      "message": "在当前页面选择图片"
+   },
+   "adjustPrompt": {
+      "message": "调整提示词"
+   },
+   "aiRequestHttpError": {
+      "message": "AI 请求失败：HTTP {0}"
+   },
+   "aiReturnedNoContent": {
+      "message": "AI 没有返回可解析内容。"
+   },
+   "almostThere": {
+      "message": "马上就好"
+   },
+   "analysisComplete": {
+      "message": "分析完成"
+   },
+   "analysisPrompt": {
+      "message": "观察图片并输出一个用于复现画面的 JSON 对象。\n不要标题，不要解释，不要 Markdown。\n输出一个合法 JSON 对象，所有字段值使用中文。\n字段使用稳定结构：subject, scene, action, composition, lighting, style, colors, camera, clothing, hair, accessories, environment, props, materials, mood, key_details。\n信息尽量完整，但避免重复。"
+   },
+   "analysisTimeoutDetailed": {
+      "message": "AI 请求已等待 {0} 秒仍未返回。可能是图片较大、JSON 生成过长、模型渠道排队，或接口已生成完但响应体卡住。请稍后重试；设置里可调高「分析超时」。"
+   },
+   "analyzeThisImage": {
+      "message": "分析此图"
+   },
+   "analyzingImage": {
+      "message": "正在分析图片"
+   },
+   "apiEndpointNotFound": {
+      "message": "API URL 路径不存在。请确认接口地址是否应填写为 /v1/chat/completions，很多第三方中转不支持 /v1/responses。"
+   },
+   "apiKeyPlaceholder": {
+      "message": "输入服务商提供的 API Key"
+   },
+   "apiPermissionExpired": {
+      "message": "当前 API 域名权限已失效，请重新检测并授权。"
+   },
+   "apiPermissionRequired": {
+      "message": "需要允许访问这个 API 域名，才能检测并调用视觉模型。若使用 127.0.0.1/localhost，请重新加载扩展后再试。"
+   },
+   "apiUrlCredentialsForbidden": {
+      "message": "API URL 不能包含用户名或密码。"
+   },
+   "apiUrlHelp": {
+      "message": "支持 Responses、Chat Completions 与 Claude Messages。允许 http:// 与 https://。"
+   },
+   "apiUrlNotFound": {
+      "message": "API URL 不存在，请检查接口路径。"
+   },
+   "applyChanges": {
+      "message": "应用修改"
+   },
+   "authenticationFailed": {
+      "message": "API Key 未通过服务商鉴权。请确认 Key 没有多余引号或空格，且与 API URL 属于同一服务商。"
+   },
+   "bindConnectionFirst": {
+      "message": "请先绑定 API URL、API Key 和模型名称。"
+   },
+   "capturePositionMissing": {
+      "message": "没有足够的页面位置数据来截取所选图片。"
+   },
+   "channelUnavailable": {
+      "message": "当前模型在你的服务商账号下没有可用渠道。请确认模型名称和账号权限后重试。"
+   },
+   "chatSystemPrompt": {
+      "message": "你是图像反推 JSON 助手。只输出合法 JSON 对象，不要解释。"
+   },
+   "checkAndTestAgain": {
+      "message": "检查下方配置后再次检测"
+   },
+   "checkConnectionStatus": {
+      "message": "检查连接状态"
+   },
+   "checkSettings": {
+      "message": "检查设置"
+   },
+   "checkingConfiguration": {
+      "message": "正在检查配置"
+   },
+   "checkingConnection": {
+      "message": "正在检测连接"
+   },
+   "checkingConnectionWait": {
+      "message": "正在检测连接，请稍候。"
+   },
+   "checkingShort": {
+      "message": "检测中…"
+   },
+   "claudeImageConversionFailed": {
+      "message": "图片格式无法转换为 Claude 支持的 base64 输入。"
+   },
+   "clearLocalConfiguration": {
+      "message": "清除本地配置"
+   },
+   "clickIconToSelect": {
+      "message": "点击扩展图标选取网页图片"
+   },
+   "close": {
+      "message": "关闭"
+   },
+   "completeConnectionFirst": {
+      "message": "请完成一次连接配置；通过后再返回原网页继续操作。"
+   },
+   "configurationChanged": {
+      "message": "配置有修改，尚未检测"
+   },
+   "configurationCleared": {
+      "message": "已清除连接配置。"
+   },
+   "configurationIncomplete": {
+      "message": "配置尚未完成"
+   },
+   "configurationReady": {
+      "message": "配置完成，可以开始了"
+   },
+   "configurationUnsaved": {
+      "message": "配置尚未保存"
+   },
+   "connectToContinue": {
+      "message": "完成连接后继续"
+   },
+   "connectToStart": {
+      "message": "完成连接后即可开始"
+   },
+   "connectionAlmostReady": {
+      "message": "连接还差一步"
+   },
+   "connectionFieldsRequired": {
+      "message": "API URL、API Key 和模型名称都需要填写。"
+   },
+   "connectionIncompleteRetest": {
+      "message": "连接配置不完整，请重新检测并保存。"
+   },
+   "connectionNeedsAttention": {
+      "message": "连接需要处理"
+   },
+   "connectionResumedAnalysis": {
+      "message": "连接成功，已返回原网页并继续分析图片。"
+   },
+   "connectionResumedPicker": {
+      "message": "连接成功，已返回原网页并进入选图模式。"
+   },
+   "connectionSaved": {
+      "message": "检测成功，连接已保存在本机浏览器中。"
+   },
+   "connectionSavedPicker": {
+      "message": "连接已保存。点击扩展图标即可在网页中选择图片。"
+   },
+   "connectionSavedSourceClosed": {
+      "message": "检测成功，连接已保存；原网页已关闭，请在目标网页重新点击扩展图标。"
+   },
+   "connectionTestFailed": {
+      "message": "检测失败，请检查 API URL 和 Key。"
+   },
+   "connectionTestPrompt": {
+      "message": "连接测试。请只回复 OK。"
+   },
+   "connectionVerified": {
+      "message": "连接验证通过"
+   },
+   "connectionVerifiedSaved": {
+      "message": "连接检测通过，配置已保存在本机浏览器中。"
+   },
+   "contextMenuAnalyze": {
+      "message": "反推图片提示词"
+   },
+   "contextMenuSettings": {
+      "message": "打开设置"
+   },
+   "continueCreating": {
+      "message": "继续创作"
+   },
+   "copiedPromptToast": {
+      "message": "已复制当前提示词"
+   },
+   "copiedShort": {
+      "message": "✓ 已复制"
+   },
+   "copyFailed": {
+      "message": "复制失败"
+   },
+   "copyManually": {
+      "message": "请手动复制"
+   },
+   "copyPrompt": {
+      "message": "复制提示词"
+   },
+   "cropCanvasUnavailable": {
+      "message": "浏览器无法创建图片裁剪画布。"
+   },
+   "currentImage": {
+      "message": "当前图片"
+   },
+   "currentImageAlt": {
+      "message": "当前分析的网页图片"
+   },
+   "currentVersion": {
+      "message": "当前版本："
+   },
+   "destinationFilled": {
+      "message": "已在 {0} 中填入当前提示词，发送后会自动清理残留。"
+   },
+   "destinationLoadTimeout": {
+      "message": "目标网站加载超时。"
+   },
+   "destinationOpenError": {
+      "message": "无法打开 {0}，提示词已复制。"
+   },
+   "destinationOpenFailedCopied": {
+      "message": "无法打开 {0}，提示词已复制。"
+   },
+   "destinationOpened": {
+      "message": "已打开 {0}"
+   },
+   "destinationOpenedPaste": {
+      "message": "已打开 {0}，提示词已复制，请粘贴到输入框。"
+   },
+   "destinationPermissionDenied": {
+      "message": "未获得 {0} 页面访问权限，已为你复制提示词。允许后才能自动填入。"
+   },
+   "draftRestored": {
+      "message": "已恢复上次未提交的配置。"
+   },
+   "draftRestoredContinue": {
+      "message": "已恢复上次未提交的配置。检测通过后可返回原网页继续。"
+   },
+   "emptyPromptCannotOpen": {
+      "message": "当前提示词为空，无法打开目标网站。"
+   },
+   "enterApiUrlFirst": {
+      "message": "请先填写 API URL。"
+   },
+   "exitPickerAria": {
+      "message": "退出选图模式"
+   },
+   "extensionDescription": {
+      "message": "点选或右键网页图片，调用 AI 反推并编辑图片提示词结构。"
+   },
+   "extensionName": {
+      "message": "Image2Prompt - 图片反推提示词"
+   },
+   "fillAndTestConfiguration": {
+      "message": "填写并检测下方配置"
+   },
+   "fillConnectionFields": {
+      "message": "请填写 API URL、API Key 和模型名称。"
+   },
+   "generatingPromptWait": {
+      "message": "正在生成提示词，请稍候"
+   },
+   "generatingShort": {
+      "message": "生成中"
+   },
+   "heroIntro": {
+      "message": "完成视觉模型连接后，按照下面三步即可开始。生成结果会直接显示在当前网页中，方便编辑和复制。"
+   },
+   "heroTitleLine1": {
+      "message": "选中网页图片，"
+   },
+   "heroTitleLine2": {
+      "message": "快速获得提示词。"
+   },
+   "hide": {
+      "message": "隐藏"
+   },
+   "hideApiKey": {
+      "message": "隐藏 API Key"
+   },
+   "httpsConnectionRequired": {
+      "message": "API URL 必须使用 https:// 安全连接。"
+   },
+   "httpsUrlRequired": {
+      "message": "API URL 需要是完整的 https:// 地址。"
+   },
+   "imageOver8MB": {
+      "message": "图片过大，请换一张小于 8MB 的图片。"
+   },
+   "imageReadFailed": {
+      "message": "无法读取这张图片。"
+   },
+   "imageReadHttpError": {
+      "message": "图片读取失败：HTTP {0}"
+   },
+   "imageSelectedPreparing": {
+      "message": "已选择图片，准备读取"
+   },
+   "imageTooLarge": {
+      "message": "图片过大，请换一张较小的图片。"
+   },
+   "incompleteTitle": {
+      "message": "处理没有完成"
+   },
+   "invalidApiUrlFormat": {
+      "message": "API URL 格式不正确，请填写完整的 http:// 或 https:// 地址。"
+   },
+   "jsonAndRewriteRequired": {
+      "message": "当前 JSON 和调整目标都不能为空。"
+   },
+   "localOnlyDescription": {
+      "message": "API URL、API Key 和模型名称仅保存在本机。只有在你主动检测连接或分析图片时，浏览器才会把连接信息、所选图片和提示词直接发送给你配置的模型服务商。"
+   },
+   "localOnlyTitle": {
+      "message": "连接配置仅保存在本机浏览器中"
+   },
+   "modelHelp": {
+      "message": "填写任意支持识图的模型名。若服务商提供 /v1/models，可点“拉取模型”自动填充。"
+   },
+   "modelPlaceholder": {
+      "message": "例如：gpt-5.6-sol"
+   },
+   "modelUnavailable": {
+      "message": "模型名称不存在、未开通或当前账号不可用。请检查“视觉模型名称”。"
+   },
+   "modifiedPrompt": {
+      "message": "已修改"
+   },
+   "networkConnectionFailed": {
+      "message": "无法连接 API URL。本地中转请用 http://127.0.0.1:端口/v1/chat/completions，并确认服务已启动、扩展已重新加载。"
+   },
+   "noAnalyzableImage": {
+      "message": "没有读取到可分析的图片。"
+   },
+   "openAndFill": {
+      "message": "打开并填入"
+   },
+   "openFailed": {
+      "message": "打开失败。"
+   },
+   "openInAITools": {
+      "message": "在常用 AI 工具中打开当前提示词"
+   },
+   "openInChatGPTAria": {
+      "message": "在 ChatGPT 中打开当前提示词"
+   },
+   "openInGeminiAria": {
+      "message": "在 Gemini 中打开当前提示词"
+   },
+   "openingShort": {
+      "message": "正在打开…"
+   },
+   "originalPrompt": {
+      "message": "原始提示词"
+   },
+   "otherTools": {
+      "message": "使用其他工具？"
+   },
+   "permissionDeniedError": {
+      "message": "API Key 已被识别，但当前账号无权调用该模型或接口。请检查模型开通状态和账号权限。"
+   },
+   "permissionRequiredShort": {
+      "message": "需要授权"
+   },
+   "pickerSubtitle": {
+      "message": "悬停预览，点击选中"
+   },
+   "pickerTitle": {
+      "message": "选择网页图片"
+   },
+   "pleaseWait": {
+      "message": "请稍候"
+   },
+   "processing": {
+      "message": "正在处理"
+   },
+   "processingFailed": {
+      "message": "处理失败，请稍后重试。"
+   },
+   "progressAria": {
+      "message": "处理进度"
+   },
+   "progressConvertImage": {
+      "message": "正在转换图片"
+   },
+   "progressDefault": {
+      "message": "正在反推提示词"
+   },
+   "progressPrepareImage": {
+      "message": "准备读取图片"
+   },
+   "progressPrepareResult": {
+      "message": "正在整理结果"
+   },
+   "progressRequestAnalysis": {
+      "message": "正在请求 AI 分析"
+   },
+   "promptLabel": {
+      "message": "提示词"
+   },
+   "rateLimitError": {
+      "message": "请求过于频繁或额度不足，请稍后重试。"
+   },
+   "readingDimensions": {
+      "message": "正在读取尺寸"
+   },
+   "readingLocalConfiguration": {
+      "message": "正在读取本地配置…"
+   },
+   "readingLocalConnection": {
+      "message": "读取本机连接信息"
+   },
+   "requestIdHint": {
+      "message": "（请求 ID：{0}）"
+   },
+   "requestTimeoutSeconds": {
+      "message": "请求超时或连接中断，已等待 {0} 秒。"
+   },
+   "reselect": {
+      "message": "重新选择"
+   },
+   "restoreOriginal": {
+      "message": "恢复原始"
+   },
+   "restoredOriginalToast": {
+      "message": "已恢复原始提示词"
+   },
+   "returnAndContinue": {
+      "message": "返回原网页并继续"
+   },
+   "returnFailed": {
+      "message": "无法返回原网页，请重试。"
+   },
+   "returningShort": {
+      "message": "正在返回…"
+   },
+   "returningToSource": {
+      "message": "正在返回原网页并继续刚才的操作。"
+   },
+   "rewriteComplete": {
+      "message": "已同步调整。"
+   },
+   "rewriteFailed": {
+      "message": "调整失败，请稍后重试。"
+   },
+   "rewritePlaceholder": {
+      "message": "例如：改成雨夜、替换人物服装"
+   },
+   "rewritePromptTemplate": {
+      "message": "你是专业的 AI 绘画 JSON 提示词重写助手。\n任务：根据用户的调整目标，重写下面的 JSON 图像描述。\n要求：\n1. 只输出合法 JSON，不要解释，不要 Markdown。\n2. 尽量保持原 JSON 的字段结构、层级和详细程度。\n3. 不要做简单替换，要让主体、动作、服装、姿势、道具、场景、光线、氛围、摄影细节和所有相关描述通篇合理同步。\n4. 如果用户把男人改成女人，所有人物外观、身体姿势、服装、发型、气质和相关细节都要自然适配女人。\n5. 如果用户把篮球改成足球，场景、动作、球场、装备、姿势和运动语境都要自然改成足球。\n用户调整目标：{0}\n当前 JSON：\n{1}"
+   },
+   "rewriteTargetRequired": {
+      "message": "请输入调整目标。"
+   },
+   "rewritingShort": {
+      "message": "调整中"
+   },
+   "rewritingStatus": {
+      "message": "正在同步调整提示词。"
+   },
+   "saveConnection": {
+      "message": "检测并保存连接"
+   },
+   "savedClickToReturn": {
+      "message": "{0} 点击下方按钮后返回原网页。"
+   },
+   "savedConfirmReturn": {
+      "message": "配置已保存，确认后返回原网页"
+   },
+   "selected": {
+      "message": "已选中"
+   },
+   "selectedDimensions": {
+      "message": "已选中 · {0} × {1}"
+   },
+   "selectedImageNotVisible": {
+      "message": "所选图片当前不可见，无法截取图片区域。"
+   },
+   "selectedRegionOutsideViewport": {
+      "message": "所选图片区域超出当前可见页面，请重新选择图片。"
+   },
+   "selectedTabNotForeground": {
+      "message": "所选图片所在标签页已不在前台，请重新选择图片。"
+   },
+   "settings": {
+      "message": "设置"
+   },
+   "settingsHomeAria": {
+      "message": "Image2Prompt 设置首页"
+   },
+   "show": {
+      "message": "显示"
+   },
+   "showApiKey": {
+      "message": "显示 API Key"
+   },
+   "skipToConnection": {
+      "message": "跳到连接设置"
+   },
+   "sourcePageClosed": {
+      "message": "原网页已关闭，请在目标网页重新点击扩展图标。"
+   },
+   "step1Description": {
+      "message": "进入当前网页的选图模式"
+   },
+   "step1Title": {
+      "message": "点击扩展图标"
+   },
+   "step2Description": {
+      "message": "原图会就地发送给视觉模型"
+   },
+   "step2Title": {
+      "message": "点选目标图片"
+   },
+   "step3Description": {
+      "message": "结果停留在网页侧边工作台"
+   },
+   "step3Title": {
+      "message": "编辑并复制提示词"
+   },
+   "testAndSaveToStart": {
+      "message": "检测并保存后即可开始"
+   },
+   "testToContinue": {
+      "message": "检测通过后可继续"
+   },
+   "unableToOpenShort": {
+      "message": "未能打开"
+   },
+   "unknownError": {
+      "message": "未知错误，请稍后重试。"
+   },
+   "unsupportedDestination": {
+      "message": "不支持这个目标网站。"
+   },
+   "validateCurrentConnection": {
+      "message": "请检测当前连接；通过后再返回原网页继续操作。"
+   },
+   "visionModelConnected": {
+      "message": "视觉模型已连接"
+   },
+   "visionModelDisconnected": {
+      "message": "视觉模型未连接"
+   },
+   "visualModelConnection": {
+      "message": "视觉模型连接"
+   },
+   "visualModelName": {
+      "message": "视觉模型名称"
+   },
+   "visualModelSettings": {
+      "message": "视觉模型设置"
+   },
+   "webImage": {
+      "message": "网页图片"
+   },
+   "workflowAria": {
+      "message": "使用流程"
+   },
+   "workspaceTitle": {
+      "message": "图片提示词工作台"
+   },
+   "defaultProfileName": {
+      "message": "默认配置"
+   },
+   "profileLabel": {
+      "message": "配置档"
+   },
+   "profileNameLabel": {
+      "message": "配置档名称"
+   },
+   "addProfile": {
+      "message": "新增配置档"
+   },
+   "deleteProfile": {
+      "message": "删除"
+   },
+   "presetLocal": {
+      "message": "本地"
+   },
+   "presetCustom": {
+      "message": "自定义"
+   },
+   "advancedSettings": {
+      "message": "高级设置"
+   },
+   "imageModeLabel": {
+      "message": "图片模式"
+   },
+   "imageModeCompressed": {
+      "message": "压缩"
+   },
+   "imageModeOriginal": {
+      "message": "原图"
+   },
+   "imageMaxSideLabel": {
+      "message": "最长边像素"
+   },
+   "imageQualityLabel": {
+      "message": "JPEG 质量"
+   },
+   "connectionTimeoutLabel": {
+      "message": "连接超时（秒）"
+   },
+   "analysisTimeoutLabel": {
+      "message": "分析超时（秒）"
+   },
+   "preferStreamingLabel": {
+      "message": "优先流式输出"
+   },
+   "refreshModels": {
+      "message": "拉取模型"
+   },
+   "fetchingModels": {
+      "message": "正在拉取模型列表…"
+   },
+   "fetchModelsFailed": {
+      "message": "无法从 /v1/models 拉取模型列表。"
+   },
+   "modelsFetched": {
+      "message": "已加载 {0} 个模型，可从列表选择或继续手填。"
+   },
+   "exportConfig": {
+      "message": "导出"
+   },
+   "importConfig": {
+      "message": "导入"
+   },
+   "configExported": {
+      "message": "配置已导出。"
+   },
+   "configImported": {
+      "message": "配置已导入。"
+   },
+   "configImportInvalid": {
+      "message": "导入失败，请选择有效的 Image2Prompt 配置 JSON。"
+   },
+   "profileSwitched": {
+      "message": "已切换配置档。若有改动请重新检测并保存。"
+   },
+   "profileAdded": {
+      "message": "已新增配置档。"
+   },
+   "profileDeleted": {
+      "message": "已删除配置档。"
+   },
+   "streamingPartial": {
+      "message": "正在流式生成…"
+   },
+   "openInClaudeAria": {
+      "message": "在 Claude 中打开当前提示词"
+   },
+   "openInMidjourneyAria": {
+      "message": "在 Midjourney 中打开当前提示词"
+   },
+   "hoverBadgeLabel": {
+      "message": "图片悬停显示快捷图标"
+   },
+   "hoverBadgeAria": {
+      "message": "用 Image2Prompt 分析这张图片"
+   },
+   "hoverBadgeTitle": {
+      "message": "Image2Prompt：分析此图"
+   },
+   "contentScriptConnectionLost": {
+      "message": "页面脚本连接已断开，请刷新页面后重试。"
+   }
+}

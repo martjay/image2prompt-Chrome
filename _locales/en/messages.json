@@ -1,0 +1,659 @@
+{
+   "actionTitle": {
+      "message": "Select an image on this page"
+   },
+   "adjustPrompt": {
+      "message": "Adjust prompt"
+   },
+   "aiRequestHttpError": {
+      "message": "AI request failed: HTTP {0}"
+   },
+   "aiReturnedNoContent": {
+      "message": "The AI did not return parseable content."
+   },
+   "almostThere": {
+      "message": "Almost there"
+   },
+   "analysisComplete": {
+      "message": "Analysis complete"
+   },
+   "analysisPrompt": {
+      "message": "Observe the image and output a JSON object that can be used to recreate it.\nDo not include a title, explanation, or Markdown.\nOutput one valid JSON object with all field values in English.\nUse this stable field structure: subject, scene, action, composition, lighting, style, colors, camera, clothing, hair, accessories, environment, props, materials, mood, key_details.\nBe thorough without repeating information."
+   },
+   "analysisTimeoutDetailed": {
+      "message": "The AI request did not finish within {0} seconds. The image may be large, JSON generation slow, the model channel queued, or the gateway finished generating but the response body hung. Try again later, or raise Analysis timeout in settings."
+   },
+   "analyzeThisImage": {
+      "message": "Analyze this image"
+   },
+   "analyzingImage": {
+      "message": "Analyzing image"
+   },
+   "apiEndpointNotFound": {
+      "message": "The API endpoint path was not found. Check whether it should use /v1/chat/completions; many third-party gateways do not support /v1/responses."
+   },
+   "apiKeyPlaceholder": {
+      "message": "Enter the API key from your provider"
+   },
+   "apiPermissionExpired": {
+      "message": "Permission for the current API domain has expired. Test the connection and grant access again."
+   },
+   "apiPermissionRequired": {
+      "message": "Allow access to this API domain to test and call the vision model. For 127.0.0.1/localhost, reload the extension and try again."
+   },
+   "apiUrlCredentialsForbidden": {
+      "message": "The API URL cannot contain a username or password."
+   },
+   "apiUrlHelp": {
+      "message": "Supports Responses, Chat Completions, and Claude Messages. HTTP and HTTPS are both allowed."
+   },
+   "apiUrlNotFound": {
+      "message": "The API URL was not found. Check the endpoint path."
+   },
+   "applyChanges": {
+      "message": "Apply changes"
+   },
+   "authenticationFailed": {
+      "message": "The provider rejected the API key. Make sure the key has no extra quotes or spaces and belongs to the same provider as the API URL."
+   },
+   "bindConnectionFirst": {
+      "message": "Connect an API URL, API key, and model name first."
+   },
+   "capturePositionMissing": {
+      "message": "There is not enough page-position data to capture the selected image."
+   },
+   "channelUnavailable": {
+      "message": "No provider channel is available for this model. Check the model name and account permissions."
+   },
+   "chatSystemPrompt": {
+      "message": "You are an image-to-JSON prompt assistant. Output only a valid JSON object with no explanation."
+   },
+   "checkAndTestAgain": {
+      "message": "Review the settings below and test again"
+   },
+   "checkConnectionStatus": {
+      "message": "Check connection"
+   },
+   "checkSettings": {
+      "message": "Check settings"
+   },
+   "checkingConfiguration": {
+      "message": "Checking configuration"
+   },
+   "checkingConnection": {
+      "message": "Checking connection"
+   },
+   "checkingConnectionWait": {
+      "message": "Testing the connection. Please wait."
+   },
+   "checkingShort": {
+      "message": "Testing…"
+   },
+   "claudeImageConversionFailed": {
+      "message": "The image could not be converted to a Claude-compatible base64 input."
+   },
+   "clearLocalConfiguration": {
+      "message": "Clear local configuration"
+   },
+   "clickIconToSelect": {
+      "message": "Click the extension icon to select a web image"
+   },
+   "close": {
+      "message": "Close"
+   },
+   "completeConnectionFirst": {
+      "message": "Complete the connection setup before returning to the original page."
+   },
+   "configurationChanged": {
+      "message": "Configuration changed and has not been tested"
+   },
+   "configurationCleared": {
+      "message": "Connection configuration cleared."
+   },
+   "configurationIncomplete": {
+      "message": "Configuration is not complete"
+   },
+   "configurationReady": {
+      "message": "Configuration complete. You are ready."
+   },
+   "configurationUnsaved": {
+      "message": "Configuration not saved"
+   },
+   "connectToContinue": {
+      "message": "Connect a model to continue"
+   },
+   "connectToStart": {
+      "message": "Connect a model to get started"
+   },
+   "connectionAlmostReady": {
+      "message": "One more step to connect"
+   },
+   "connectionFieldsRequired": {
+      "message": "API URL, API key, and model name are all required."
+   },
+   "connectionIncompleteRetest": {
+      "message": "The connection configuration is incomplete. Test and save it again."
+   },
+   "connectionNeedsAttention": {
+      "message": "Connection needs attention"
+   },
+   "connectionResumedAnalysis": {
+      "message": "Connected. Returned to the original page and continued analyzing the image."
+   },
+   "connectionResumedPicker": {
+      "message": "Connected. Returned to the original page and entered image selection."
+   },
+   "connectionSaved": {
+      "message": "Connection verified and saved in this browser."
+   },
+   "connectionSavedPicker": {
+      "message": "Connection saved. Click the extension icon to select an image on a web page."
+   },
+   "connectionSavedSourceClosed": {
+      "message": "Connection saved, but the original page was closed. Click the extension icon again on the destination page."
+   },
+   "connectionTestFailed": {
+      "message": "Connection test failed. Check the API URL and key."
+   },
+   "connectionTestPrompt": {
+      "message": "Connection test. Reply with OK only."
+   },
+   "connectionVerified": {
+      "message": "Connection verified"
+   },
+   "connectionVerifiedSaved": {
+      "message": "Connection test passed and the configuration was saved in this browser."
+   },
+   "contextMenuAnalyze": {
+      "message": "Generate image prompt"
+   },
+   "contextMenuSettings": {
+      "message": "Open settings"
+   },
+   "continueCreating": {
+      "message": "Continue creating"
+   },
+   "copiedPromptToast": {
+      "message": "Current prompt copied"
+   },
+   "copiedShort": {
+      "message": "✓ Copied"
+   },
+   "copyFailed": {
+      "message": "Copy failed"
+   },
+   "copyManually": {
+      "message": "Copy manually"
+   },
+   "copyPrompt": {
+      "message": "Copy prompt"
+   },
+   "cropCanvasUnavailable": {
+      "message": "The browser could not create an image-cropping canvas."
+   },
+   "currentImage": {
+      "message": "Current image"
+   },
+   "currentImageAlt": {
+      "message": "The web image currently being analyzed"
+   },
+   "currentVersion": {
+      "message": "Current version: "
+   },
+   "destinationFilled": {
+      "message": "The current prompt was filled in {0}. Temporary remnants will be cleared after you send it."
+   },
+   "destinationLoadTimeout": {
+      "message": "The destination site took too long to load."
+   },
+   "destinationOpenError": {
+      "message": "Could not open {0}. The prompt was copied."
+   },
+   "destinationOpenFailedCopied": {
+      "message": "Could not open {0}. The prompt was copied."
+   },
+   "destinationOpened": {
+      "message": "Opened {0}"
+   },
+   "destinationOpenedPaste": {
+      "message": "Opened {0}. The prompt was copied; paste it into the input box."
+   },
+   "destinationPermissionDenied": {
+      "message": "Access to {0} was not granted. The prompt was copied; permission is required for automatic filling."
+   },
+   "draftRestored": {
+      "message": "Your unsaved configuration was restored."
+   },
+   "draftRestoredContinue": {
+      "message": "Your unsaved configuration was restored. Test it to return to the original page and continue."
+   },
+   "emptyPromptCannotOpen": {
+      "message": "The current prompt is empty, so the destination cannot be opened."
+   },
+   "enterApiUrlFirst": {
+      "message": "Enter an API URL first."
+   },
+   "exitPickerAria": {
+      "message": "Exit image selection"
+   },
+   "extensionDescription": {
+      "message": "Select or right-click web images to generate and edit structured AI image prompts."
+   },
+   "extensionName": {
+      "message": "Image2Prompt - Image to Prompt"
+   },
+   "fillAndTestConfiguration": {
+      "message": "Complete and test the settings below"
+   },
+   "fillConnectionFields": {
+      "message": "Enter the API URL, API key, and model name."
+   },
+   "generatingPromptWait": {
+      "message": "Generating the prompt. Please wait"
+   },
+   "generatingShort": {
+      "message": "Generating"
+   },
+   "heroIntro": {
+      "message": "Connect a vision model, then follow the three steps below. Results appear directly on the current page for editing and copying."
+   },
+   "heroTitleLine1": {
+      "message": "Select a web image."
+   },
+   "heroTitleLine2": {
+      "message": "Get a prompt in seconds."
+   },
+   "hide": {
+      "message": "Hide"
+   },
+   "hideApiKey": {
+      "message": "Hide API key"
+   },
+   "httpsConnectionRequired": {
+      "message": "The API URL must use a secure HTTPS connection."
+   },
+   "httpsUrlRequired": {
+      "message": "Enter a complete HTTPS API URL."
+   },
+   "imageOver8MB": {
+      "message": "This image is too large. Choose an image smaller than 8 MB."
+   },
+   "imageReadFailed": {
+      "message": "Could not read this image."
+   },
+   "imageReadHttpError": {
+      "message": "Image read failed: HTTP {0}"
+   },
+   "imageSelectedPreparing": {
+      "message": "Image selected. Preparing to read it"
+   },
+   "imageTooLarge": {
+      "message": "The image is too large. Choose a smaller image."
+   },
+   "incompleteTitle": {
+      "message": "Processing did not finish"
+   },
+   "invalidApiUrlFormat": {
+      "message": "The API URL is invalid. Enter a complete http:// or https:// address."
+   },
+   "jsonAndRewriteRequired": {
+      "message": "The current JSON and requested change are both required."
+   },
+   "localOnlyDescription": {
+      "message": "The API URL, API key, and model name are stored locally. Only when you test the connection or analyze an image does the browser send the connection details, selected image, and prompt directly to your chosen model provider."
+   },
+   "localOnlyTitle": {
+      "message": "Connection settings stay in this browser"
+   },
+   "modelHelp": {
+      "message": "Use any vision-capable model id. Fetch models from /v1/models when your provider supports it."
+   },
+   "modelPlaceholder": {
+      "message": "Example: gpt-5.6-sol"
+   },
+   "modelUnavailable": {
+      "message": "The model name is invalid, unavailable, or not enabled for this account. Check the vision model name."
+   },
+   "modifiedPrompt": {
+      "message": "Modified"
+   },
+   "networkConnectionFailed": {
+      "message": "Could not connect to the API URL. For local relays use http://127.0.0.1:PORT/v1/chat/completions, and confirm the service is running and the extension was reloaded."
+   },
+   "noAnalyzableImage": {
+      "message": "No analyzable image was found."
+   },
+   "openAndFill": {
+      "message": "Open and fill"
+   },
+   "openFailed": {
+      "message": "Could not open the destination."
+   },
+   "openInAITools": {
+      "message": "Open the current prompt in your favorite AI tool"
+   },
+   "openInChatGPTAria": {
+      "message": "Open the current prompt in ChatGPT"
+   },
+   "openInGeminiAria": {
+      "message": "Open the current prompt in Gemini"
+   },
+   "openingShort": {
+      "message": "Opening…"
+   },
+   "originalPrompt": {
+      "message": "Original prompt"
+   },
+   "otherTools": {
+      "message": "Using another tool?"
+   },
+   "permissionDeniedError": {
+      "message": "The API key was recognized, but this account cannot call the selected model or endpoint. Check model access and account permissions."
+   },
+   "permissionRequiredShort": {
+      "message": "Permission required"
+   },
+   "pickerSubtitle": {
+      "message": "Hover to preview, then click to select"
+   },
+   "pickerTitle": {
+      "message": "Select a web image"
+   },
+   "pleaseWait": {
+      "message": "Please wait"
+   },
+   "processing": {
+      "message": "Processing"
+   },
+   "processingFailed": {
+      "message": "Processing failed. Try again later."
+   },
+   "progressAria": {
+      "message": "Processing progress"
+   },
+   "progressConvertImage": {
+      "message": "Converting image"
+   },
+   "progressDefault": {
+      "message": "Generating an image prompt"
+   },
+   "progressPrepareImage": {
+      "message": "Preparing to read the image"
+   },
+   "progressPrepareResult": {
+      "message": "Preparing result"
+   },
+   "progressRequestAnalysis": {
+      "message": "Requesting AI analysis"
+   },
+   "promptLabel": {
+      "message": "Prompt"
+   },
+   "rateLimitError": {
+      "message": "Too many requests or insufficient quota. Try again later."
+   },
+   "readingDimensions": {
+      "message": "Reading dimensions"
+   },
+   "readingLocalConfiguration": {
+      "message": "Reading local configuration…"
+   },
+   "readingLocalConnection": {
+      "message": "Reading the local connection"
+   },
+   "requestIdHint": {
+      "message": " (Request ID: {0})"
+   },
+   "requestTimeoutSeconds": {
+      "message": "The request timed out or was interrupted after {0} seconds."
+   },
+   "reselect": {
+      "message": "Choose another"
+   },
+   "restoreOriginal": {
+      "message": "Restore original"
+   },
+   "restoredOriginalToast": {
+      "message": "Original prompt restored"
+   },
+   "returnAndContinue": {
+      "message": "Return to the page and continue"
+   },
+   "returnFailed": {
+      "message": "Could not return to the original page. Try again."
+   },
+   "returningShort": {
+      "message": "Returning…"
+   },
+   "returningToSource": {
+      "message": "Returning to the original page and continuing your previous action."
+   },
+   "rewriteComplete": {
+      "message": "Prompt updated."
+   },
+   "rewriteFailed": {
+      "message": "Update failed. Try again later."
+   },
+   "rewritePlaceholder": {
+      "message": "Example: make it a rainy night or change the outfit"
+   },
+   "rewritePromptTemplate": {
+      "message": "You are a professional AI image-prompt JSON rewriting assistant.\nRewrite the JSON image description below according to the requested change.\nRequirements:\n1. Output valid JSON only, with no explanation or Markdown.\n2. Preserve the original field structure, hierarchy, and level of detail whenever possible.\n3. Do not perform a simple text replacement. Update the subject, action, clothing, pose, props, scene, lighting, mood, camera details, and every related description consistently.\n4. If the user changes a man to a woman, naturally adapt the appearance, body pose, clothing, hairstyle, presence, and related details.\n5. If the user changes basketball to soccer, naturally adapt the scene, action, field, equipment, pose, and sporting context.\nRequested change: {0}\nCurrent JSON:\n{1}"
+   },
+   "rewriteTargetRequired": {
+      "message": "Describe the change you want."
+   },
+   "rewritingShort": {
+      "message": "Updating"
+   },
+   "rewritingStatus": {
+      "message": "Updating the prompt consistently."
+   },
+   "saveConnection": {
+      "message": "Test and save connection"
+   },
+   "savedClickToReturn": {
+      "message": "{0} Click the button below to return to the original page."
+   },
+   "savedConfirmReturn": {
+      "message": "Configuration saved. Confirm to return to the original page"
+   },
+   "selected": {
+      "message": "Selected"
+   },
+   "selectedDimensions": {
+      "message": "Selected · {0} × {1}"
+   },
+   "selectedImageNotVisible": {
+      "message": "The selected image is not visible, so its region cannot be captured."
+   },
+   "selectedRegionOutsideViewport": {
+      "message": "The selected image extends outside the visible page. Select it again."
+   },
+   "selectedTabNotForeground": {
+      "message": "The tab containing the selected image is no longer in the foreground. Select the image again."
+   },
+   "settings": {
+      "message": "Settings"
+   },
+   "settingsHomeAria": {
+      "message": "Image2Prompt settings"
+   },
+   "show": {
+      "message": "Show"
+   },
+   "showApiKey": {
+      "message": "Show API key"
+   },
+   "skipToConnection": {
+      "message": "Skip to connection settings"
+   },
+   "sourcePageClosed": {
+      "message": "The original page was closed. Click the extension icon again on the destination page."
+   },
+   "step1Description": {
+      "message": "Start image selection on the current page"
+   },
+   "step1Title": {
+      "message": "Click the extension icon"
+   },
+   "step2Description": {
+      "message": "Send the selected image directly to your vision model"
+   },
+   "step2Title": {
+      "message": "Choose an image"
+   },
+   "step3Description": {
+      "message": "Work with the result in the on-page panel"
+   },
+   "step3Title": {
+      "message": "Edit and copy the prompt"
+   },
+   "testAndSaveToStart": {
+      "message": "Test and save to get started"
+   },
+   "testToContinue": {
+      "message": "Test the connection to continue"
+   },
+   "unableToOpenShort": {
+      "message": "Could not open"
+   },
+   "unknownError": {
+      "message": "Unknown error. Try again later."
+   },
+   "unsupportedDestination": {
+      "message": "This destination is not supported."
+   },
+   "validateCurrentConnection": {
+      "message": "Test the current connection before returning to the original page."
+   },
+   "visionModelConnected": {
+      "message": "Vision model connected"
+   },
+   "visionModelDisconnected": {
+      "message": "Vision model not connected"
+   },
+   "visualModelConnection": {
+      "message": "Vision model connection"
+   },
+   "visualModelName": {
+      "message": "Vision model name"
+   },
+   "visualModelSettings": {
+      "message": "Vision model settings"
+   },
+   "webImage": {
+      "message": "Web image"
+   },
+   "workflowAria": {
+      "message": "How it works"
+   },
+   "workspaceTitle": {
+      "message": "Image prompt workspace"
+   },
+   "defaultProfileName": {
+      "message": "Default"
+   },
+   "profileLabel": {
+      "message": "Profile"
+   },
+   "profileNameLabel": {
+      "message": "Profile name"
+   },
+   "addProfile": {
+      "message": "Add profile"
+   },
+   "deleteProfile": {
+      "message": "Delete"
+   },
+   "presetLocal": {
+      "message": "Local"
+   },
+   "presetCustom": {
+      "message": "Custom"
+   },
+   "advancedSettings": {
+      "message": "Advanced settings"
+   },
+   "imageModeLabel": {
+      "message": "Image mode"
+   },
+   "imageModeCompressed": {
+      "message": "Compressed"
+   },
+   "imageModeOriginal": {
+      "message": "Original"
+   },
+   "imageMaxSideLabel": {
+      "message": "Max image side"
+   },
+   "imageQualityLabel": {
+      "message": "JPEG quality"
+   },
+   "connectionTimeoutLabel": {
+      "message": "Connection timeout (sec)"
+   },
+   "analysisTimeoutLabel": {
+      "message": "Analysis timeout (sec)"
+   },
+   "preferStreamingLabel": {
+      "message": "Prefer streaming"
+   },
+   "refreshModels": {
+      "message": "Fetch models"
+   },
+   "fetchingModels": {
+      "message": "Fetching model list…"
+   },
+   "fetchModelsFailed": {
+      "message": "Could not fetch models from /v1/models."
+   },
+   "modelsFetched": {
+      "message": "Loaded {0} models. Pick one from the list or keep typing."
+   },
+   "exportConfig": {
+      "message": "Export"
+   },
+   "importConfig": {
+      "message": "Import"
+   },
+   "configExported": {
+      "message": "Configuration exported."
+   },
+   "configImported": {
+      "message": "Configuration imported."
+   },
+   "configImportInvalid": {
+      "message": "Import failed. Choose a valid Image2Prompt config JSON."
+   },
+   "profileSwitched": {
+      "message": "Switched profile. Test and save if you changed anything."
+   },
+   "profileAdded": {
+      "message": "New profile added."
+   },
+   "profileDeleted": {
+      "message": "Profile deleted."
+   },
+   "streamingPartial": {
+      "message": "Streaming response…"
+   },
+   "openInClaudeAria": {
+      "message": "Open the current prompt in Claude"
+   },
+   "openInMidjourneyAria": {
+      "message": "Open the current prompt in Midjourney"
+   },
+   "hoverBadgeLabel": {
+      "message": "Show hover icon on images"
+   },
+   "hoverBadgeAria": {
+      "message": "Analyze this image with Image2Prompt"
+   },
+   "hoverBadgeTitle": {
+      "message": "Image2Prompt: analyze this image"
+   },
+   "contentScriptConnectionLost": {
+      "message": "Lost connection to the page script. Refresh the page and try again."
+   }
+}

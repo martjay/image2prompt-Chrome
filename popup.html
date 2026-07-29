@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="extensionName">Image2Prompt - Image to Prompt</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="ript-settings-body">
+    <a class="ript-skip-link" href="#connection" data-i18n="skipToConnection">Skip to connection settings</a>
+    <header class="ript-site-header">
+      <a class="ript-brand" href="#connection" aria-label="Image2Prompt settings" data-i18n-aria-label="settingsHomeAria">
+        <img class="ript-brand__logo" src="brand/logo.svg" alt="">
+        <span class="ript-brand__name">Image to Prompt</span>
+      </a>
+      <div class="ript-connection-chip" id="connectionState" data-i18n="checkConnectionStatus">Check connection</div>
+    </header>
+
+    <main class="ript-settings-shell">
+      <section class="ript-intro" aria-labelledby="settingsTitle">
+        <p class="ript-eyebrow" data-i18n="visualModelSettings">Vision model settings</p>
+        <h1 id="settingsTitle"><span data-i18n="heroTitleLine1">Select a web image.</span><br><span data-i18n="heroTitleLine2">Get a prompt in seconds.</span></h1>
+        <p class="ript-intro__copy" data-i18n="heroIntro">Connect a vision model, then follow the three steps below. Results appear directly on the current page for editing and copying.</p>
+
+        <ol class="ript-flow" aria-label="How it works" data-i18n-aria-label="workflowAria">
+          <li>
+            <span class="ript-flow__index">01</span>
+            <span class="ript-flow__text"><strong data-i18n="step1Title">Click the extension icon</strong><small data-i18n="step1Description">Start image selection on the current page</small></span>
+            <span class="ript-flow__visual" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false">
+                <rect class="ript-flow__visual-surface" x="8" y="8" width="32" height="32" rx="9"/>
+                <path d="M19 14h-3a2 2 0 0 0-2 2v3M29 14h3a2 2 0 0 1 2 2v3M14 29v3a2 2 0 0 0 2 2h3M34 29v3a2 2 0 0 1-2 2h-3"/>
+                <circle class="ript-flow__visual-accent" cx="24" cy="24" r="4"/>
+              </svg>
+            </span>
+          </li>
+          <li>
+            <span class="ript-flow__index">02</span>
+            <span class="ript-flow__text"><strong data-i18n="step2Title">Choose an image</strong><small data-i18n="step2Description">Send the selected image directly to your vision model</small></span>
+            <span class="ript-flow__visual" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false">
+                <rect class="ript-flow__visual-surface" x="9" y="11" width="30" height="25" rx="6"/>
+                <path d="m13 31 7-7 5 5 4-4 6 6"/>
+                <circle class="ript-flow__visual-accent" cx="31" cy="18" r="3"/>
+                <path class="ript-flow__visual-focus" d="M7 18v-4a5 5 0 0 1 5-5h4M32 9h4a5 5 0 0 1 5 5v4"/>
+              </svg>
+            </span>
+          </li>
+          <li>
+            <span class="ript-flow__index">03</span>
+            <span class="ript-flow__text"><strong data-i18n="step3Title">Edit and copy the prompt</strong><small data-i18n="step3Description">Work with the result in the on-page panel</small></span>
+            <span class="ript-flow__visual" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false">
+                <rect class="ript-flow__visual-surface" x="11" y="8" width="27" height="31" rx="7"/>
+                <path d="M17 18h15M17 24h12M17 30h8"/>
+                <path class="ript-flow__visual-focus" d="M32 13h3a7 7 0 0 1 7 7v13a7 7 0 0 1-7 7h-9"/>
+                <circle class="ript-flow__visual-accent" cx="32" cy="30" r="3"/>
+              </svg>
+            </span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="ript-connection-card" id="connection" aria-labelledby="connectionTitle">
+        <div class="ript-card-heading">
+          <div>
+            <p class="ript-section-index">01 / connection</p>
+            <h2 id="connectionTitle" data-i18n="visualModelConnection">Vision model connection</h2>
+          </div>
+          <div class="ript-completion-note" id="completionNote" data-state="pending" role="status" aria-live="polite">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <path class="ript-completion-note__cone" d="m17 29 4 12 8-9-12-3Z"/>
+              <path class="ript-completion-note__burst" d="M25 20v-6M31 22l4-5M34 28h6M20 22l-4-5M18 27h-6"/>
+              <circle class="ript-completion-note__dot" cx="35" cy="12" r="2"/>
+              <circle class="ript-completion-note__dot" cx="13" cy="18" r="1.6"/>
+              <path class="ript-completion-note__confetti" d="m39 20 3-2M24 10l-2-3M12 30l-4 1"/>
+            </svg>
+            <span>
+              <strong id="completionTitle" data-i18n="checkingConfiguration">Checking configuration</strong>
+              <small id="completionHint" data-i18n="readingLocalConnection">Reading the local connection</small>
+            </span>
+          </div>
+        </div>
+
+        <div class="ript-privacy-panel">
+          <span class="ript-privacy-panel__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <rect x="5" y="10" width="14" height="10" rx="3"/>
+              <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10M12 14v2"/>
+            </svg>
+          </span>
+          <span>
+            <strong data-i18n="localOnlyTitle">Connection settings stay in this browser</strong>
+            <small data-i18n="localOnlyDescription">The API URL, API key, and model name are stored locally. Only when you test the connection or analyze an image does the browser send the connection details, selected image, and prompt directly to your chosen model provider.</small>
+          </span>
+        </div>
+
+        <form id="connectionForm" novalidate>
+          <div class="ript-toolbar">
+            <label class="ript-field ript-field--compact">
+              <span data-i18n="profileLabel">配置档</span>
+              <select id="profileSelect" aria-label="配置档"></select>
+            </label>
+            <div class="ript-toolbar__actions">
+              <button id="addProfile" class="ript-text-button" type="button" data-i18n="addProfile">新增配置档</button>
+              <button id="deleteProfile" class="ript-text-button" type="button" data-i18n="deleteProfile">删除</button>
+            </div>
+          </div>
+
+          <div class="ript-preset-row" role="group" aria-label="Presets">
+            <button type="button" class="ript-chip" data-preset="openai">OpenAI</button>
+            <button type="button" class="ript-chip" data-preset="local" data-i18n="presetLocal">本地</button>
+            <button type="button" class="ript-chip" data-preset="custom" data-i18n="presetCustom">自定义</button>
+          </div>
+
+          <div class="ript-field-grid">
+            <label class="ript-field">
+              <span data-i18n="profileNameLabel">配置档名称</span>
+              <input id="profileName" type="text" autocomplete="off" spellcheck="false" placeholder="默认配置" data-i18n-placeholder="defaultProfileName">
+            </label>
+
+            <label class="ript-field ript-field--wide">
+              <span>API URL</span>
+              <input id="apiUrl" type="url" inputmode="url" autocomplete="url" aria-describedby="apiUrlHelp" placeholder="http://127.0.0.1:28583/v1/chat/completions">
+              <small id="apiUrlHelp" data-i18n="apiUrlHelp">支持 Responses、Chat Completions 与 Claude Messages。允许 http:// 与 https://。</small>
+            </label>
+
+            <label class="ript-field ript-field--wide">
+              <span>API Key</span>
+              <span class="ript-secret-input">
+                <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="请输入服务商提供的 API Key" data-i18n-placeholder="apiKeyPlaceholder">
+                <button id="toggleKey" type="button" aria-label="显示 API Key" data-i18n="show" data-i18n-aria-label="showApiKey">显示</button>
+              </span>
+            </label>
+
+            <label class="ript-field ript-field--wide">
+              <span data-i18n="visualModelName">视觉模型名称</span>
+              <span class="ript-model-row">
+                <input id="modelName" list="modelList" type="text" autocomplete="off" spellcheck="false" aria-describedby="modelHelp" placeholder="例如：gpt-5.6-sol" data-i18n-placeholder="modelPlaceholder">
+                <button id="refreshModels" class="ript-secondary" type="button" data-i18n="refreshModels">拉取模型</button>
+              </span>
+              <datalist id="modelList"></datalist>
+              <small id="modelHelp" data-i18n="modelHelp">填写任意支持识图的模型名。若服务商提供 /v1/models，可点“拉取模型”自动填充。</small>
+            </label>
+          </div>
+
+          <details class="ript-advanced" id="advancedSettings">
+            <summary data-i18n="advancedSettings">高级设置</summary>
+            <div class="ript-field-grid ript-field-grid--advanced">
+              <label class="ript-field">
+                <span data-i18n="imageModeLabel">图片模式</span>
+                <select id="imageMode">
+                  <option value="compressed" data-i18n="imageModeCompressed">压缩</option>
+                  <option value="original" data-i18n="imageModeOriginal">原图</option>
+                </select>
+              </label>
+              <label class="ript-field">
+                <span data-i18n="imageMaxSideLabel">最长边像素</span>
+                <input id="imageMaxSide" type="number" min="512" max="4096" step="64" value="1280">
+              </label>
+              <label class="ript-field">
+                <span data-i18n="imageQualityLabel">JPEG 质量</span>
+                <input id="imageQuality" type="number" min="0.4" max="1" step="0.01" value="0.85">
+              </label>
+              <label class="ript-field">
+                <span data-i18n="connectionTimeoutLabel">连接超时（秒）</span>
+                <input id="connectionTimeout" type="number" min="5" max="120" step="1" value="20">
+              </label>
+              <label class="ript-field">
+                <span data-i18n="analysisTimeoutLabel">分析超时（秒）</span>
+                <input id="analysisTimeout" type="number" min="15" max="600" step="5" value="120">
+              </label>
+              <label class="ript-field ript-field--check">
+                <span data-i18n="preferStreamingLabel">优先流式输出</span>
+                <input id="preferStreaming" type="checkbox">
+              </label>
+              <label class="ript-field ript-field--check">
+                <span data-i18n="hoverBadgeLabel">图片悬停显示快捷图标</span>
+                <input id="hoverBadge" type="checkbox" checked>
+              </label>
+            </div>
+          </details>
+
+          <p id="status" class="ript-status" data-state="pending" role="status" aria-live="polite" data-i18n="readingLocalConfiguration">正在读取本地配置…</p>
+
+          <div class="ript-actions">
+            <button id="saveKey" class="ript-primary" type="submit" data-i18n="saveConnection">检测并保存连接</button>
+            <button id="exportConfig" class="ript-secondary" type="button" data-i18n="exportConfig">导出</button>
+            <button id="importConfig" class="ript-secondary" type="button" data-i18n="importConfig">导入</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+            <button id="clearKey" class="ript-text-button" type="button" data-i18n="clearLocalConfiguration">清除本地配置</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

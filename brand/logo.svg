@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Image to Prompt</title>
+  <desc id="description">四个取景角围绕一个镜头点，表示从图片中提取提示词</desc>
+  <circle cx="64" cy="64" r="60" fill="#FFFDF9"/>
+  <path d="M46 25H31a6 6 0 0 0-6 6v15" fill="none" stroke="#CF5B3A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 25h15a6 6 0 0 1 6 6v15" fill="none" stroke="#CF5B3A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 82v15a6 6 0 0 0 6 6h15" fill="none" stroke="#CF5B3A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M103 82v15a6 6 0 0 1-6 6H82" fill="none" stroke="#CF5B3A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="14" fill="#25231E"/>
+</svg>
