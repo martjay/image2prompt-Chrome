@@ -116,6 +116,7 @@
   let analysisWatchdogTimer = null;
   let analysisInFlight = false;
   let analysisWatchdogToken = 0;
+  let activeRequestId = null;
 
   function handleContextMenuCapture(event) {
     if (!isExtensionAlive()) {
@@ -155,10 +156,19 @@
         disposeExtensionContent();
         return;
       }
-      if (area !== "local" || !changes.ript_options) return;
-      const next = changes.ript_options.newValue;
-      hoverBadgeEnabled = !(next && next.hoverBadge === false);
-      if (!hoverBadgeEnabled) hideHoverBadge();
+      if (area !== "local") return;
+
+      if (changes.ript_options) {
+        const next = changes.ript_options.newValue;
+        hoverBadgeEnabled = !(next && next.hoverBadge === false);
+        if (!hoverBadgeEnabled) hideHoverBadge();
+      }
+
+      if (!activeRequestId) return;
+      const jobKey = `ript_job_${activeRequestId}`;
+      const jobChange = changes[jobKey];
+      if (!jobChange?.newValue) return;
+      applyBackgroundEvent(jobChange.newValue);
     });
   } catch {
     disposeExtensionContent();
@@ -212,32 +222,45 @@
         lastPoint = clampPoint(message.point);
       }
 
-      if (message?.type === "RIPT_SHOW_LOADING" || message?.type === "RIPT_SHOW_PROGRESS") {
-        showProgress({
-          point: lastPoint,
-          percent: message.percent || 12,
-          label: message.label || t("progressDefault"),
-          force: Boolean(message.force)
-        });
+      if (message?.requestId && activeRequestId && message.requestId !== activeRequestId) {
+        return false;
       }
 
-      if (message?.type === "RIPT_SHOW_STREAM") {
-        showStream(message.text || "", lastPoint, message.srcUrl || "");
-      }
-
-      if (message?.type === "RIPT_SHOW_RESULT") {
-        showResult(message.result, lastPoint, message.srcUrl || "");
-      }
-
-      if (message?.type === "RIPT_SHOW_ERROR") {
-        showError(message.message || t("processingFailed"), lastPoint);
-      }
-
+      applyBackgroundEvent(message);
       return false;
     });
   } catch {
     disposeExtensionContent();
     return;
+  }
+
+  function applyBackgroundEvent(message) {
+    if (!message?.type || !isExtensionAlive()) return;
+    if (message.requestId && activeRequestId && message.requestId !== activeRequestId) return;
+
+    if (message.type === "RIPT_SHOW_LOADING" || message.type === "RIPT_SHOW_PROGRESS") {
+      showProgress({
+        point: message.point ? clampPoint(message.point) : lastPoint,
+        percent: message.percent || 12,
+        label: message.label || t("progressDefault"),
+        force: Boolean(message.force)
+      });
+      return;
+    }
+
+    if (message.type === "RIPT_SHOW_STREAM") {
+      showStream(message.text || "", message.point ? clampPoint(message.point) : lastPoint, message.srcUrl || "");
+      return;
+    }
+
+    if (message.type === "RIPT_SHOW_RESULT") {
+      showResult(message.result, message.point ? clampPoint(message.point) : lastPoint, message.srcUrl || "");
+      return;
+    }
+
+    if (message.type === "RIPT_SHOW_ERROR") {
+      showError(message.message || t("processingFailed"), message.point ? clampPoint(message.point) : lastPoint);
+    }
   }
 
   async function initHoverBadge() {
@@ -397,10 +420,12 @@
 
     hideHoverBadge();
     resetExtensionUi();
+    activeRequestId = `r_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     showProgress({ point, percent: 4, label: t("imageSelectedPreparing"), force: true });
 
     void safeSendMessage({
       type: "RIPT_ANALYZE_SELECTED_IMAGE",
+      requestId: activeRequestId,
       srcUrl: candidate.srcUrl,
       point,
       imageRect: lastImageRect,
@@ -419,6 +444,7 @@
 
   function resetExtensionUi() {
     analysisInFlight = false;
+    activeRequestId = null;
     clearAnalysisWatchdog();
     stopVisualProgress();
     stopRewriteProgress();
@@ -611,10 +637,12 @@
       y: rect.top + Math.min(rect.height / 2, 180)
     });
     stopPickerMode();
+    activeRequestId = `r_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     showProgress({ point, percent: 4, label: t("imageSelectedPreparing"), force: true });
 
     void safeSendMessage({
       type: "RIPT_ANALYZE_SELECTED_IMAGE",
+      requestId: activeRequestId,
       srcUrl,
       point,
       imageRect: {
@@ -780,6 +808,7 @@
   function showError(message, point) {
     const root = ensureShadow();
     analysisInFlight = false;
+    activeRequestId = null;
     clearAnalysisWatchdog();
     stopVisualProgress();
     root.querySelector(".ript-panel")?.remove();
@@ -844,6 +873,7 @@
   function showResult(result, point, sourceUrl) {
     const root = ensureShadow();
     analysisInFlight = false;
+    activeRequestId = null;
     clearAnalysisWatchdog();
     root.querySelector(".ript-panel")?.remove();
 

@@ -245,6 +245,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       tabId,
       srcUrl,
       point: message.point || { x: 120, y: 120 },
+      requestId: String(message.requestId || ""),
       imageContext: {
         imageRect: message.imageRect || null,
         viewport: message.viewport || null,
@@ -803,7 +804,7 @@ async function fillPromptComposer(prompt, destination) {
   return false;
 }
 
-async function startReverseImageFlow({ tabId, srcUrl, point, imageContext = null, skipEnsure = false }) {
+async function startReverseImageFlow({ tabId, srcUrl, point, imageContext = null, skipEnsure = false, requestId = "" }) {
   const settings = await getBindingSettings();
 
   const apiKey = settings[STORAGE_KEYS.apiKey];
@@ -820,7 +821,8 @@ async function startReverseImageFlow({ tabId, srcUrl, point, imageContext = null
       pendingImage: {
         srcUrl,
         point,
-        imageContext
+        imageContext,
+        requestId
       }
     });
     return;
@@ -834,6 +836,7 @@ async function startReverseImageFlow({ tabId, srcUrl, point, imageContext = null
     srcUrl,
     point,
     imageContext,
+    requestId,
     apiKey,
     apiUrl,
     model
@@ -1250,83 +1253,167 @@ async function resolveWorkingEndpoint({
   throw lastError || new Error(t("apiUrlNotFound"));
 }
 
-async function analyzeImage({ tabId, srcUrl, point, imageContext, apiKey, apiUrl, model }) {
+async function analyzeImage({ tabId, srcUrl, point, imageContext, apiKey, apiUrl, model, requestId = "" }) {
   const session = beginTabAnalysis(tabId);
   const isCurrent = () => isTabAnalysisCurrent(tabId, session.id);
+  const jobId = String(requestId || session.id);
 
-  await sendProgress(tabId, point, 8, t("progressPrepareImage"));
+  await notifyTab(tabId, jobId, {
+    type: "RIPT_SHOW_PROGRESS",
+    percent: 8,
+    label: t("progressPrepareImage"),
+    point,
+    force: true
+  });
   if (!isCurrent()) return;
 
+  let options = DEFAULT_OPTIONS;
   try {
-    const options = await getRuntimeOptions();
-    await sendProgress(tabId, point, 22, t("progressConvertImage"));
-    if (!isCurrent()) return;
-
-    const imageDataUrl = await resolveImageDataUrl({
-      tabId,
-      srcUrl,
-      imageContext,
-      options
+    options = await getRuntimeOptions();
+    await notifyTab(tabId, jobId, {
+      type: "RIPT_SHOW_PROGRESS",
+      percent: 22,
+      label: t("progressConvertImage"),
+      point
     });
     if (!isCurrent()) return;
 
-    await sendProgress(tabId, point, 58, t("progressRequestAnalysis"));
+    const imageDataUrl = await withDeadline(
+      resolveImageDataUrl({
+        tabId,
+        srcUrl,
+        imageContext,
+        options
+      }),
+      Math.min(options.connectionTimeoutMs || 20000, 45000),
+      t("requestTimeoutSeconds", [Math.round(Math.min(options.connectionTimeoutMs || 20000, 45000) / 1000)])
+    );
+    if (!isCurrent()) return;
+
+    await notifyTab(tabId, jobId, {
+      type: "RIPT_SHOW_PROGRESS",
+      percent: 58,
+      label: t("progressRequestAnalysis"),
+      point
+    });
     if (!isCurrent()) return;
 
     let streamedOnce = false;
-    const result = await reverseImagePrompt({
-      apiKey,
-      apiUrl,
-      model,
-      imageDataUrl,
-      options,
-      signal: session.controller.signal,
-      onDelta: async (text) => {
-        if (!isCurrent()) return;
-        streamedOnce = true;
-        await sendToTab(tabId, {
-          type: "RIPT_SHOW_STREAM",
-          text,
-          srcUrl,
-          point
-        }).catch(() => null);
-      }
+    const analysisMs = options.analysisTimeoutMs || DEFAULT_OPTIONS.analysisTimeoutMs;
+    const result = await withDeadline(
+      reverseImagePrompt({
+        apiKey,
+        apiUrl,
+        model,
+        imageDataUrl,
+        options,
+        signal: session.controller.signal,
+        onDelta: async (text) => {
+          if (!isCurrent()) return;
+          streamedOnce = true;
+          await notifyTab(tabId, jobId, {
+            type: "RIPT_SHOW_STREAM",
+            text,
+            srcUrl,
+            point
+          });
+        }
+      }),
+      analysisMs,
+      t("requestTimeoutSeconds", [Math.round(analysisMs / 1000)]),
+      () => session.controller.abort()
+    );
+    if (!isCurrent()) return;
+
+    await notifyTab(tabId, jobId, {
+      type: "RIPT_SHOW_PROGRESS",
+      percent: 92,
+      label: t("progressPrepareResult"),
+      point
     });
     if (!isCurrent()) return;
 
-    await sendProgress(tabId, point, 92, t("progressPrepareResult"));
-    if (!isCurrent()) return;
-
-    let delivered = false;
-    for (let attempt = 0; attempt < 4 && isCurrent(); attempt += 1) {
-      delivered = await deliverToTab(tabId, {
-        type: "RIPT_SHOW_RESULT",
-        result,
-        srcUrl,
-        point,
-        streamed: streamedOnce
-      });
-      if (delivered) break;
-      await new Promise((resolve) => setTimeout(resolve, 80 * (attempt + 1)));
-    }
-    if (!delivered && isCurrent()) {
-      await deliverToTab(tabId, {
+    await notifyTab(tabId, jobId, {
+      type: "RIPT_SHOW_RESULT",
+      result,
+      srcUrl,
+      point,
+      streamed: streamedOnce
+    });
+  } catch (error) {
+    if (!isCurrent()) {
+      // Still publish so the page can recover if messaging died mid-flight.
+      await publishJobEvent(jobId, {
         type: "RIPT_SHOW_ERROR",
-        message: t("contentScriptConnectionLost"),
+        message: normalizeError(error),
+        point
+      }).catch(() => null);
+      return;
+    }
+    if (error?.name === "AbortError" || session.controller.signal.aborted) {
+      await notifyTab(tabId, jobId, {
+        type: "RIPT_SHOW_ERROR",
+        message: t("analysisTimeoutDetailed", [Math.round((options?.analysisTimeoutMs || DEFAULT_OPTIONS.analysisTimeoutMs) / 1000)]),
         point
       });
+      return;
     }
-  } catch (error) {
-    if (!isCurrent()) return;
-    if (error?.name === "AbortError" || session.controller.signal.aborted) return;
-    await deliverToTab(tabId, {
+    await notifyTab(tabId, jobId, {
       type: "RIPT_SHOW_ERROR",
       message: normalizeError(error),
       point
     });
   } finally {
+    session.controller.abort();
     endTabAnalysis(tabId, session.id);
   }
+}
+
+async function withDeadline(promise, timeoutMs, timeoutMessage, onTimeout = null) {
+  let timer = null;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          try {
+            onTimeout?.();
+          } catch {
+            // ignore
+          }
+          reject(new Error(timeoutMessage || t("requestTimeoutSeconds", [Math.round(timeoutMs / 1000)])));
+        }, timeoutMs);
+      })
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function publishJobEvent(requestId, payload) {
+  const id = String(requestId || "").trim();
+  if (!id) return;
+  await chrome.storage.local.set({
+    [`ript_job_${id}`]: {
+      requestId: id,
+      ...payload,
+      ts: Date.now()
+    }
+  });
+}
+
+async function notifyTab(tabId, requestId, message) {
+  await publishJobEvent(requestId, message).catch(() => null);
+  let delivered = false;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    delivered = await deliverToTab(tabId, {
+      ...message,
+      requestId
+    });
+    if (delivered) break;
+    await new Promise((resolve) => setTimeout(resolve, 60 * (attempt + 1)));
+  }
+  return delivered;
 }
 
 function beginTabAnalysis(tabId) {
@@ -1586,34 +1673,38 @@ async function imageUrlToDataUrl(url, options) {
       cache: "force-cache",
       signal: controller.signal
     });
+    if (!response.ok) {
+      throw new Error(t("imageReadHttpError", [response.status]));
+    }
+    const blob = await response.blob();
+    clearTimeout(timer);
+    const maxBytes = 8 * 1024 * 1024;
+    if (blob.size > maxBytes && runtimeOptions.imageMode === "original") {
+      throw new Error(t("imageOver8MB"));
+    }
+    if (blob.size > maxBytes * 3) {
+      throw new Error(t("imageOver8MB"));
+    }
+
+    const mimeType = blob.type || "image/png";
+    if (runtimeOptions.imageMode === "original") {
+      const base64 = await blobToBase64(blob);
+      return `data:${mimeType};base64,${base64}`;
+    }
+
+    const compressed = await compressImageBlob(blob, runtimeOptions).catch(() => null);
+    if (compressed) return compressed;
+
+    const base64 = await blobToBase64(blob);
+    return `data:${mimeType};base64,${base64}`;
+  } catch (error) {
+    if (error?.name === "AbortError" || /aborted/i.test(error?.message || "")) {
+      throw new Error(t("requestTimeoutSeconds", [8]));
+    }
+    throw error;
   } finally {
     clearTimeout(timer);
   }
-
-  if (!response.ok) {
-    throw new Error(t("imageReadHttpError", [response.status]));
-  }
-
-  const blob = await response.blob();
-  const maxBytes = 8 * 1024 * 1024;
-  if (blob.size > maxBytes && runtimeOptions.imageMode === "original") {
-    throw new Error(t("imageOver8MB"));
-  }
-  if (blob.size > maxBytes * 3) {
-    throw new Error(t("imageOver8MB"));
-  }
-
-  const mimeType = blob.type || "image/png";
-  if (runtimeOptions.imageMode === "original") {
-    const base64 = await blobToBase64(blob);
-    return `data:${mimeType};base64,${base64}`;
-  }
-
-  const compressed = await compressImageBlob(blob, runtimeOptions).catch(() => null);
-  if (compressed) return compressed;
-
-  const base64 = await blobToBase64(blob);
-  return `data:${mimeType};base64,${base64}`;
 }
 
 async function compressImageBlob(blob, options) {
@@ -2202,7 +2293,22 @@ async function readSseEvents(response, onEvent) {
           .map((line) => line.slice(5).trim());
         if (!dataLines.length) continue;
         const data = dataLines.join("\n");
-        if (!data || data === "[DONE]") continue;
+        if (!data) continue;
+        if (data === "[DONE]") {
+          try {
+            await reader.cancel();
+          } catch {
+            // ignore
+          }
+          buffer = "";
+          // End of SSE: do not wait for TCP close (local relays often hold the socket).
+          if (sawError) {
+            const error = new Error(sawError);
+            error.code = "stream_error";
+            throw error;
+          }
+          return;
+        }
         try {
           const payload = JSON.parse(data);
           if (payload?.error) {
@@ -2213,7 +2319,24 @@ async function readSseEvents(response, onEvent) {
             continue;
           }
           onEvent(payload);
-        } catch {
+          const finishReason = payload?.choices?.[0]?.finish_reason
+            || payload?.choices?.[0]?.delta?.finish_reason
+            || "";
+          if (finishReason && finishReason !== "null") {
+            try {
+              await reader.cancel();
+            } catch {
+              // ignore
+            }
+            if (sawError) {
+              const error = new Error(sawError);
+              error.code = "stream_error";
+              throw error;
+            }
+            return;
+          }
+        } catch (error) {
+          if (error?.code === "stream_error") throw error;
           // Ignore malformed SSE payloads from some proxies.
         }
       }

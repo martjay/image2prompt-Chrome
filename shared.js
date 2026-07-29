@@ -103,11 +103,13 @@ function isValidApiUrl(value) {
 }
 
 function isLocalApiHost(hostname) {
-  const host = String(hostname || "").toLowerCase();
-  return host === "127.0.0.1"
-    || host === "localhost"
-    || host === "[::1]"
-    || host === "::1";
+  const host = String(hostname || "").toLowerCase().replace(/^\[|\]$/g, "");
+  if (host === "127.0.0.1" || host === "localhost" || host === "::1") return true;
+  if (/^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+  if (/^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+  return false;
 }
 
 function getApiOriginPattern(value) {
