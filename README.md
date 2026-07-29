@@ -9,6 +9,10 @@
 - 原作者 / 发布者：Juang（商店页标注）
 - 本仓库内容在原扩展基础上修改，**并非**官方发布版；问题请优先在本仓库排查，勿直接向原作者反馈本地改动相关的问题。
 
+## GitHub
+
+- 仓库：[martjay/image2prompt-Chrome](https://github.com/martjay/image2prompt-Chrome)
+
 ## 加载方式（遨游 / Chromium）
 
 1. 打开扩展管理页
